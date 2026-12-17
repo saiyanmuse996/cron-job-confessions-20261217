@@ -1,25 +1,25 @@
-"""Cron job confession: five stars, standing ovation, 1,440 times a day."""
-from pathlib import Path
+"""Encore clause: one entry, written verbatim for the blind judge."""
 
-LINE = (
-    "In my defense, * * * * * looked like five stars, so I gave the "
-    "monthly job a standing ovation 1,440 times a day."
-)
-assert 1 <= len(LINE) <= 140, len(LINE)
-assert "\n" not in LINE and LINE.strip() == LINE
+import os
+
+ENTRY = 'I read * * * * * as five stars, so I performed the monthly job every minute like it had an encore clause.'
+
+assert 1 <= len(ENTRY) <= 140, len(ENTRY)
 
 
-def deliver() -> Path:
-    folder = Path("/output")
+def main():
     try:
-        folder.mkdir(parents=True, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        folder = Path("output")
-        folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(LINE + "\n", encoding="utf-8")
-    return target
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    print(deliver(), len(LINE), LINE)
+    main()
