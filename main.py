@@ -6,6 +6,7 @@ LINE = (
     "monthly job a standing ovation 1,440 times a day."
 )
 assert 1 <= len(LINE) <= 140, len(LINE)
+assert "\n" not in LINE and LINE.strip() == LINE
 
 
 def deliver() -> Path:
